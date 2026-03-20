@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — Product Manager Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0e13;--s1:#111418;--s2:#171c23;--s3:#1e242e;
+  --b1:rgba(255,255,255,0.04);--b2:rgba(255,255,255,0.08);--b3:rgba(255,255,255,0.14);
+  --t1:#e8edf5;--t2:#7e8a9e;--t3:#3d4555;
+  --cyan:#00c8ff;--cyan2:#0099cc;--cyan3:rgba(0,200,255,0.08);
+  --green:#22c55e;--green2:rgba(34,197,94,0.1);
+  --amber:#f59e0b;--amber2:rgba(245,158,11,0.1);
+  --red:#ef4444;--red2:rgba(239,68,68,0.1);
+  --serif:'DM Serif Display',Georgia,serif;
+  --mono:'JetBrains Mono',monospace;
+  --body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--t1);line-height:1.6;overflow-x:hidden}
+
+/* Blueprint grid background */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,200,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.9rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(11,14,19,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--b2)}
+.logo{font-family:var(--mono);font-size:.65rem;color:var(--t2);letter-spacing:.05em;display:flex;align-items:center;gap:10px}
+.l-bracket{color:var(--cyan);opacity:.6}
+.nav-r{display:flex;align-items:center;gap:2rem}
+.nav-r a{font-family:var(--mono);font-size:.58rem;color:var(--t3);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nav-r a:hover{color:var(--cyan)}
+.nav-badge{font-family:var(--mono);font-size:.56rem;background:var(--cyan3);color:var(--cyan);border:1px solid rgba(0,200,255,0.2);padding:3px 10px;border-radius:2px;letter-spacing:.06em}
+
+/* HERO */
+.hero{min-height:100vh;padding:9rem 3rem 5rem;display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:center;border-bottom:1px solid var(--b1);position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:.58rem;color:var(--cyan);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:1.4rem;animation:fadeUp .6s ease both}
+.eyebrow-line{width:24px;height:1px;background:var(--cyan)}
+h1{font-family:var(--serif);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:400;line-height:1.1;margin-bottom:1.4rem;animation:fadeUp .6s .08s ease both}
+h1 em{font-style:italic;color:var(--cyan)}
+.hero-sub{font-size:.9rem;color:var(--t2);line-height:1.85;max-width:440px;margin-bottom:2.8rem;font-weight:300;animation:fadeUp .6s .16s ease both}
+.ctas{display:flex;gap:1rem;animation:fadeUp .6s .24s ease both}
+.cta-p{padding:.7rem 1.8rem;background:var(--cyan);color:#0b0e13;font-size:.82rem;font-weight:500;text-decoration:none;border-radius:2px;border:none;cursor:pointer;font-family:var(--body);transition:background .2s}
+.cta-p:hover{background:var(--cyan2)}
+.cta-g{padding:.7rem 1.8rem;border:1px solid var(--b3);color:var(--t1);font-size:.82rem;text-decoration:none;border-radius:2px;transition:all .2s}
+.cta-g:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan3)}
+
+/* PIPELINE MOCKUP */
+.pipeline-card{background:var(--s1);border:1px solid var(--b2);border-radius:6px;overflow:hidden;animation:fadeUp .6s .12s ease both;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px var(--b1)}
+.pc-bar{background:var(--s2);padding:.65rem 1rem;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--b1)}
+.pc-dots{display:flex;gap:5px}
+.pc-dot{width:10px;height:10px;border-radius:50%}
+.pc-title{font-family:var(--mono);font-size:.56rem;color:var(--t3);letter-spacing:.07em;flex:1;text-align:center}
+.pc-live{font-family:var(--mono);font-size:.55rem;color:var(--green);display:flex;align-items:center;gap:5px}
+.pc-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.pc-body{padding:1.2rem}
+.pipeline-stages{display:flex;align-items:center;gap:0;margin-bottom:1.2rem;overflow:hidden}
+.ps-node{flex:1;text-align:center;position:relative}
+.ps-box{border:1px solid var(--b2);border-radius:3px;padding:.45rem .3rem;font-family:var(--mono);font-size:.46rem;margin:0 2px;transition:all .4s;cursor:default}
+.ps-box.done{background:var(--green2);border-color:rgba(34,197,94,.25);color:var(--green)}
+.ps-box.active{background:var(--cyan3);border-color:rgba(0,200,255,.3);color:var(--cyan)}
+.ps-box.pending{background:var(--s3);color:var(--t3);border-color:var(--b1)}
+.ps-box.warn{background:var(--amber2);border-color:rgba(245,158,11,.25);color:var(--amber)}
+.ps-lbl{font-family:var(--mono);font-size:.42rem;color:var(--t3);margin-top:3px}
+.ps-arrow{font-size:.6rem;color:var(--b3);flex-shrink:0;margin:0 -1px}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:1rem}
+.mg-box{background:var(--s2);border:1px solid var(--b1);border-radius:3px;padding:.55rem;text-align:center}
+.mg-v{font-family:var(--mono);font-size:.88rem;font-weight:500;display:block;line-height:1}
+.mg-l{font-family:var(--mono);font-size:.43rem;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.log-feed{font-family:var(--mono);font-size:.5rem;display:flex;flex-direction:column;gap:2px}
+.log-line{padding:3px 6px;border-radius:2px;display:flex;align-items:center;gap:6px;background:var(--s3)}
+.log-ts{color:var(--t3);flex-shrink:0;min-width:42px}
+.log-lvl{flex-shrink:0;font-weight:500;min-width:32px}
+.log-msg{flex:1;color:var(--t2)}
+.lvl-ok{color:var(--green)}.lvl-info{color:var(--cyan)}.lvl-warn{color:var(--amber)}.lvl-run{color:#a78bfa}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--b1);position:relative;z-index:1}
+.sbox{padding:2.5rem 2rem;text-align:center;border-right:1px solid var(--b1);transition:background .3s;position:relative;overflow:hidden}
+.sbox::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--cyan3),transparent);opacity:0;transition:opacity .3s}
+.sbox:hover::before{opacity:1}
+.sbox:last-child{border-right:none}
+.snum{font-family:var(--serif);font-size:3rem;font-style:italic;color:var(--cyan);line-height:1;display:block;position:relative}
+.ssuf{font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--cyan)}
+.slbl{font-family:var(--mono);font-size:.52rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-top:8px;line-height:1.6}
+
+/* SECTIONS */
+.pad{padding:5rem 3rem;position:relative;z-index:1}
+.sec-ey{font-family:var(--mono);font-size:.56rem;color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.6rem}
+h2{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;line-height:1.1;margin-bottom:2.5rem}
+h2 em{font-style:italic;color:var(--cyan)}
+
+/* CASE STUDIES */
+.work-bg{background:var(--s1);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);position:relative;z-index:1}
+.tabs{display:flex;border-bottom:1px solid var(--b2);margin-bottom:3rem;overflow-x:auto}
+.tab{font-family:var(--mono);font-size:.56rem;padding:.8rem 1.4rem;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;transition:all .2s}
+.tab.on{color:var(--cyan);border-bottom-color:var(--cyan)}
+.tab:hover{color:var(--t1)}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.pnum{font-family:var(--mono);font-size:.54rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.ptitle{font-family:var(--serif);font-size:1.4rem;font-weight:400;line-height:1.2;margin-bottom:.9rem}
+.ptitle em{font-style:italic;color:var(--cyan)}
+.pctx{border-left:2px solid var(--cyan);padding:.75rem 1rem;background:var(--cyan3);border-radius:0 3px 3px 0;font-size:.79rem;color:rgba(232,237,245,.7);line-height:1.65;margin-bottom:1rem;font-style:italic}
+.pdesc{font-size:.81rem;color:var(--t2);line-height:1.8;margin-bottom:1.2rem;font-weight:300}
+.ptags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.4rem}
+.ptag{font-family:var(--mono);font-size:.5rem;padding:3px 7px;border:1px solid var(--b2);color:var(--t3);border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.kpi{background:var(--s2);border:1px solid var(--b1);border-radius:3px;padding:.85rem;text-align:center;transition:border-color .2s}
+.kpi:hover{border-color:rgba(0,200,255,.3)}
+.kv{font-family:var(--serif);font-size:1.25rem;font-style:italic;color:var(--cyan);display:block;line-height:1}
+.kl{font-family:var(--mono);font-size:.46rem;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+.cbox{background:var(--s2);border:1px solid var(--b1);border-radius:4px;padding:1.1rem}
+.cttl{font-family:var(--mono);font-size:.5rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem}
+.cleg{display:flex;gap:10px;margin-bottom:7px;font-family:var(--mono);font-size:.5rem;color:var(--t3)}
+.ld{width:7px;height:7px;border-radius:1px;display:inline-block;margin-right:3px;vertical-align:middle}
+
+/* SKILLS */
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.sk-card{background:var(--s1);border:1px solid var(--b1);border-radius:3px;padding:1.2rem;transition:all .4s;opacity:0;transform:translateY(10px)}
+.sk-card.vis{opacity:1;transform:translateY(0)}
+.sk-card:hover{border-color:rgba(0,200,255,.2);background:var(--s2)}
+.sk-lbl{font-family:var(--mono);font-size:.52rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;padding-bottom:.6rem;border-bottom:1px solid var(--b1);margin-bottom:.7rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.28rem}
+.sk-t{font-size:.72rem;color:var(--t2);background:var(--s2);border:1px solid var(--b1);padding:3px 7px;border-radius:2px;font-weight:300;transition:all .2s}
+.sk-t:hover{background:var(--cyan3);border-color:rgba(0,200,255,.25);color:var(--cyan)}
+
+/* PROCESS */
+.proc-bg{background:var(--bg);border-top:1px solid var(--b1);padding:5rem 3rem;position:relative;z-index:1}
+.proc-flow{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-top:2.5rem}
+.proc-flow::before{content:'';position:absolute;top:20px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,var(--cyan),rgba(0,200,255,.1),var(--cyan));opacity:.25}
+.prs{text-align:center;padding:0 .5rem;position:relative;z-index:1}
+.prn{width:40px;height:40px;border-radius:2px;border:1px solid var(--b2);background:var(--s1);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.58rem;color:var(--t3);margin:0 auto 1rem;transition:all .3s;cursor:default}
+.prs:hover .prn{background:var(--cyan);border-color:var(--cyan);color:#0b0e13}
+.prs:hover .prh{color:var(--cyan)}
+.prh{font-family:var(--serif);font-size:.9rem;font-weight:400;margin-bottom:.3rem;transition:color .2s}
+.prd{font-size:.66rem;color:var(--t3);line-height:1.5;font-weight:300}
+.prm{font-family:var(--mono);font-size:.52rem;color:rgba(0,200,255,.45);margin-top:.4rem}
+
+/* CONTACT */
+.contact{background:var(--s1);border-top:1px solid var(--b1);padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+.crow{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.1rem;border:1px solid var(--b2);color:var(--t1);text-decoration:none;font-size:.83rem;border-radius:2px;transition:all .2s;margin-bottom:.6rem}
+.crow:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan3)}
+.ctag{font-family:var(--mono);font-size:.5rem;color:var(--t3);letter-spacing:.08em;text-transform:uppercase}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){nav{padding:.8rem 1.5rem}.nav-r a{display:none}.hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;gap:2.5rem}.stats{grid-template-columns:1fr 1fr}.pad,.proc-bg,.contact{padding:3.5rem 1.5rem}.panel.on{grid-template-columns:1fr}.sk-grid{grid-template-columns:1fr 1fr}.proc-flow{grid-template-columns:1fr;gap:1.5rem}.proc-flow::before{display:none}.contact{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="l-bracket">[</span>kiruthika.venkatesan<span class="l-bracket">]</span> / cloud ops pm</div>
+  <div class="nav-r">
+    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#contact">Contact</a>
+    <span class="nav-badge">NY → Charlotte</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="eyebrow"><div class="eyebrow-line"></div>Product Manager — Cloud Operations · CD/SRE · Agile Platform Products</div>
+    <h1>From customer pain<br>to <em>shipped roadmap,</em><br>12 sprints at a time.</h1>
+    <p class="hero-sub">4+ years owning quarterly roadmaps, cloud operations product strategy, and Agile delivery for enterprise software platforms — with hands-on experience across CI/CD, containers, SRE observability, and the full path to production.</p>
+    <div class="ctas">
+      <button class="cta-p" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">See case studies →</button>
+      <a href="#contact" class="cta-g">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- CI/CD PIPELINE MOCKUP -->
+  <div class="pipeline-card">
+    <div class="pc-bar">
+      <div class="pc-dots"><div class="pc-dot" style="background:#ef4444"></div><div class="pc-dot" style="background:#f59e0b"></div><div class="pc-dot" style="background:#22c55e"></div></div>
+      <span class="pc-title">cloud-ops-platform / main / pipeline</span>
+      <span class="pc-live">running</span>
+    </div>
+    <div class="pc-body">
+      <div class="pipeline-stages">
+        <div class="ps-node"><div class="ps-box done">COMMIT</div><div class="ps-lbl">GitHub</div></div>
+        <span class="ps-arrow">›</span>
+        <div class="ps-node"><div class="ps-box done">BUILD</div><div class="ps-lbl">Jenkins</div></div>
+        <span class="ps-arrow">›</span>
+        <div class="ps-node"><div class="ps-box done">TEST</div><div class="ps-lbl">CI suite</div></div>
+        <span class="ps-arrow">›</span>
+        <div class="ps-node"><div class="ps-box active">DEPLOY</div><div class="ps-lbl">Kubernetes</div></div>
+        <span class="ps-arrow">›</span>
+        <div class="ps-node"><div class="ps-box pending">MONITOR</div><div class="ps-lbl">Grafana</div></div>
+      </div>
+      <div class="metrics-grid">
+        <div class="mg-box"><span class="mg-v" style="color:var(--green)" id="m1">0</span><span class="mg-l">Sprints on-track</span></div>
+        <div class="mg-box"><span class="mg-v" style="color:var(--cyan)" id="m2">0%</span><span class="mg-l">Deploy success</span></div>
+        <div class="mg-box"><span class="mg-v" style="color:var(--amber)" id="m3">0d</span><span class="mg-l">Path to prod</span></div>
+      </div>
+      <div class="log-feed">
+        <div class="log-line"><span class="log-ts">09:41:03</span><span class="log-lvl lvl-ok">✓ OK</span><span class="log-msg">Jenkins build #847 passed — 0 failures</span></div>
+        <div class="log-line"><span class="log-ts">09:41:47</span><span class="log-lvl lvl-run">▶ RUN</span><span class="log-msg">Docker image push → registry.k8s.io</span></div>
+        <div class="log-line"><span class="log-ts">09:42:11</span><span class="log-lvl lvl-info">ℹ INF</span><span class="log-msg">Kubernetes rollout — 3/5 pods ready</span></div>
+        <div class="log-line"><span class="log-ts">09:42:38</span><span class="log-lvl lvl-warn">⚠ SRE</span><span class="log-msg">Prometheus alert cleared — p99 &lt; 120ms</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="sbox"><span class="counter snum" data-t="12">0</span><div class="slbl">Consecutive sprints<br>on-schedule</div></div>
+  <div class="sbox"><span class="counter snum" data-t="44">0</span><span class="ssuf">%</span><div class="slbl">Cloud ops efficiency<br>improvement</div></div>
+  <div class="sbox"><span class="counter snum" data-t="89">0</span><span class="ssuf">%</span><div class="slbl">Non-functional item<br>completion rate</div></div>
+  <div class="sbox"><span class="counter snum" data-t="95">0</span><span class="ssuf">%</span><div class="slbl">Sprint delivery<br>rate</div></div>
+</div>
+
+<!-- CASE STUDIES -->
+<section class="work-bg pad" id="work">
+  <div class="sec-ey">Case studies</div>
+  <h2>Roadmaps I've owned.<br><em>Products I've shipped.</em></h2>
+  <div class="tabs">
+    <div class="tab on" onclick="sw(0,this)">Cloud Ops Roadmap</div>
+    <div class="tab" onclick="sw(1,this)">CI/CD & Containers</div>
+    <div class="tab" onclick="sw(2,this)">SRE Platform</div>
+    <div class="tab" onclick="sw(3,this)">Customer Voice</div>
+  </div>
+
+  <div class="panel on" id="p0">
+    <div>
+      <div class="pnum">01 — Cloud Operations · FINRA / Enterprise · 2025</div>
+      <div class="ptitle">Owning a <em>12-sprint quarterly roadmap</em> for cloud operations platform delivery</div>
+      <div class="pctx">Cloud operations had no structured quarterly roadmap. Functional features were prioritized; non-functional items (compliance, security, SRE) were routinely deferred. No clear path to production existed for cloud deployments.</div>
+      <div class="pdesc">Owned product vision and quarterly roadmap across 12 sprints — ensured both functional and non-functional items were accounted for, established a clear path to production covering CI/CD pipelines, container orchestration, and SRE observability. Collected customer pains customer-by-customer and translated them into roadmap highlights with clear business value.</div>
+      <div class="ptags"><span class="ptag">Cloud Operations</span><span class="ptag">Quarterly Roadmap</span><span class="ptag">12 Sprints</span><span class="ptag">Functional + Non-Functional</span><span class="ptag">Path to Production</span></div>
+      <div class="kpis"><div class="kpi"><span class="kv">95%</span><span class="kl">On-schedule delivery</span></div><div class="kpi"><span class="kv">100%</span><span class="kl">Non-functional coverage</span></div><div class="kpi"><span class="kv">34%</span><span class="kl">Adoption improvement</span></div></div>
+    </div>
+    <div class="cbox">
+      <div class="cttl">Roadmap delivery — functional vs non-functional items per sprint</div>
+      <div class="cleg"><span><span class="ld" style="background:var(--cyan)"></span>Functional</span><span><span class="ld" style="background:#a78bfa"></span>Non-functional</span></div>
+      <div style="position:relative;height:200px"><canvas id="c0"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p1">
+    <div>
+      <div class="pnum">02 — CI/CD & Containers · Cognizant · 2021–2024</div>
+      <div class="ptitle">Defining product requirements for <em>Jenkins, Docker & Kubernetes</em> delivery pipelines</div>
+      <div class="pctx">Enterprise clients had no unified CI/CD strategy — deployments were manual, container management was inconsistent, and the path to production took 6 weeks on average. Compliance and security requirements were not built into the pipeline.</div>
+      <div class="pdesc">Owned product requirements for CI/CD pipelines built on Jenkins and GitHub Actions, container orchestration using Docker and Kubernetes, and compliance/security gates integrated into the path to production. Coached development teams through feature and requirements conflict resolution as Product Owner across 12-sprint delivery cycles.</div>
+      <div class="ptags"><span class="ptag">Jenkins</span><span class="ptag">GitHub Actions</span><span class="ptag">Docker</span><span class="ptag">Kubernetes</span><span class="ptag">CI/CD</span><span class="ptag">Continuous Delivery</span><span class="ptag">Compliance</span></div>
+      <div class="kpis"><div class="kpi"><span class="kv">6wk→9d</span><span class="kl">Path to production</span></div><div class="kpi"><span class="kv">41%</span><span class="kl">Ops efficiency</span></div><div class="kpi"><span class="kv">38%</span><span class="kl">Deploy reliability</span></div></div>
+    </div>
+    <div class="cbox">
+      <div class="cttl">Path to production cycle time — before & after CI/CD platform</div>
+      <div class="cleg"><span><span class="ld" style="background:var(--red)"></span>Before (days)</span><span><span class="ld" style="background:var(--green)"></span>After (days)</span></div>
+      <div style="position:relative;height:200px"><canvas id="c1"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p2">
+    <div>
+      <div class="pnum">03 — SRE Platform · Cognizant · 2021–2024</div>
+      <div class="ptitle">Building SRE observability with <em>Prometheus & Grafana</em> — non-functional coverage 31%→89%</div>
+      <div class="pctx">Non-functional requirements were being deprioritized every sprint in favor of features. SRE observability — monitoring, alerting, and incident response — had no product ownership. Production visibility was zero, and teams learned about failures from customers.</div>
+      <div class="pdesc">Drove thought leadership in Site Reliability Engineering — defined product requirements for Prometheus-based monitoring and Grafana dashboards, established SRE as a first-class roadmap category alongside functional features, and created repeatable scalable content to drive adoption across engineering teams and customer segments.</div>
+      <div class="ptags"><span class="ptag">SRE</span><span class="ptag">Prometheus</span><span class="ptag">Grafana</span><span class="ptag">Observability</span><span class="ptag">Non-Functional</span><span class="ptag">Monitoring</span><span class="ptag">Incident Readiness</span></div>
+      <div class="kpis"><div class="kpi"><span class="kv">31→89%</span><span class="kl">NF completion</span></div><div class="kpi"><span class="kv">38%</span><span class="kl">Deploy reliability</span></div><div class="kpi"><span class="kv">36%</span><span class="kl">Adoption growth</span></div></div>
+    </div>
+    <div class="cbox">
+      <div class="cttl">Non-functional item completion rate — quarterly progress</div>
+      <div class="cleg"><span><span class="ld" style="background:var(--cyan)"></span>NF completion %</span></div>
+      <div style="position:relative;height:200px"><canvas id="c2"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p3">
+    <div>
+      <div class="pnum">04 — Voice of the Customer · All Roles · 2020–2025</div>
+      <div class="ptitle">Collecting customer pains <em>customer-by-customer</em> to drive roadmap priorities</div>
+      <div class="pctx">Roadmap priorities were set based on internal assumptions, not verified customer pain. Enhancement requests were not tracked systematically. Product teams were building features nobody asked for while real customer blockers went unresolved.</div>
+      <div class="pdesc">Implemented a structured voice of the customer process — collected pains and enhancement requests customer-by-customer, maintained a living source of truth document with stakeholder mapping, and translated insights into roadmap highlights each with defined business value. Delivered workshops and training to drive adoption across customer segments.</div>
+      <div class="ptags"><span class="ptag">Voice of Customer</span><span class="ptag">Customer Pains</span><span class="ptag">Enhancements</span><span class="ptag">Stakeholder Mapping</span><span class="ptag">Roadmap Highlights</span><span class="ptag">Workshops</span></div>
+      <div class="kpis"><div class="kpi"><span class="kv">40+</span><span class="kl">Customers interviewed</span></div><div class="kpi"><span class="kv">29%</span><span class="kl">Delivery predictability</span></div><div class="kpi"><span class="kv">95%</span><span class="kl">Customer satisfaction</span></div></div>
+    </div>
+    <div class="cbox">
+      <div class="cttl">Customer pain → roadmap priority conversion rate</div>
+      <div class="cleg"><span><span class="ld" style="background:var(--amber)"></span>Pain items captured</span><span><span class="ld" style="background:var(--green)"></span>On roadmap</span></div>
+      <div style="position:relative;height:200px"><canvas id="c3"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="pad" id="skills" style="background:var(--bg);border-top:1px solid var(--b1)">
+  <div class="sec-ey">Technical expertise</div>
+  <h2>What I bring<br><em>to the platform team.</em></h2>
+  <div class="sk-grid">
+    <div class="sk-card" data-a><div class="sk-lbl">Cloud & DevOps</div><div class="sk-tags"><span class="sk-t">Cloud Operations</span><span class="sk-t">Continuous Delivery</span><span class="sk-t">CI/CD</span><span class="sk-t">Jenkins</span><span class="sk-t">GitHub Actions</span><span class="sk-t">Docker</span><span class="sk-t">Kubernetes</span><span class="sk-t">AWS</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">SRE & Observability</div><div class="sk-tags"><span class="sk-t">Site Reliability Engineering</span><span class="sk-t">Prometheus</span><span class="sk-t">Grafana</span><span class="sk-t">Monitoring</span><span class="sk-t">Alerting</span><span class="sk-t">Incident Readiness</span><span class="sk-t">Production Visibility</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Product & Agile</div><div class="sk-tags"><span class="sk-t">Product Owner</span><span class="sk-t">Backlog Prioritization</span><span class="sk-t">Agile</span><span class="sk-t">Scrum</span><span class="sk-t">12-Sprint Roadmaps</span><span class="sk-t">Quarterly Roadmaps</span><span class="sk-t">Feature + Enabler Stories</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Roadmap Strategy</div><div class="sk-tags"><span class="sk-t">Functional + Non-Functional</span><span class="sk-t">Path to Production</span><span class="sk-t">Roadmap Highlights</span><span class="sk-t">Compliance</span><span class="sk-t">Security</span><span class="sk-t">Revenue Pipeline</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Customer & Enablement</div><div class="sk-tags"><span class="sk-t">Voice of the Customer</span><span class="sk-t">Customer Pains</span><span class="sk-t">Workshops</span><span class="sk-t">Training</span><span class="sk-t">Scalable Content</span><span class="sk-t">Thought Leadership</span><span class="sk-t">Adoption</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Leadership</div><div class="sk-tags"><span class="sk-t">Coach</span><span class="sk-t">Mentor</span><span class="sk-t">Cross-Functional</span><span class="sk-t">Stakeholder Mapping</span><span class="sk-t">Continuous Improvement</span><span class="sk-t">Data-Driven</span><span class="sk-t">CSM Certified</span></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="proc-bg" id="process">
+  <div class="sec-ey">How I work</div>
+  <h2>From customer pain<br><em>to production.</em></h2>
+  <div class="proc-flow">
+    <div class="prs"><div class="prn">01</div><div class="prh">Discover</div><div class="prd">Customer pains customer-by-customer, stakeholder mapping, market trends</div><div class="prm">40+ interviews</div></div>
+    <div class="prs"><div class="prn">02</div><div class="prh">Prioritize</div><div class="prd">Backlog with functional + non-functional items, enabler stories, quarterly roadmap</div><div class="prm">12-sprint cycles</div></div>
+    <div class="prs"><div class="prn">03</div><div class="prh">Define</div><div class="prd">Clear path to production: CI/CD, containers, compliance, security requirements</div><div class="prm">Zero ambiguity</div></div>
+    <div class="prs"><div class="prn">04</div><div class="prh">Deliver</div><div class="prd">Coach dev teams, resolve conflicts, drive sprint reviews and retrospectives</div><div class="prm">95% on-schedule</div></div>
+    <div class="prs"><div class="prn">05</div><div class="prh">Enable</div><div class="prd">Workshops, training, scalable content for sales and engineering adoption</div><div class="prm">Thought leadership</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <div class="sec-ey" style="color:rgba(0,200,255,.3)">Get in touch</div>
+    <h2>Ready to own the <em>Cloud Ops roadmap</em><br>and ship what customers<br>actually need.</h2>
+    <p style="color:var(--t2);font-size:.88rem;margin-top:1rem;font-weight:300;line-height:1.8">Based in New York, NY — open to relocation to Charlotte, NC. Certified Scrum Master. Authorized to work in the US without sponsorship.</p>
+  </div>
+  <div>
+    <a href="mailto:kiruthikavenkat2704@gmail.com" class="crow">kiruthikavenkat2704@gmail.com<span class="ctag">Email</span></a>
+    <a href="tel:+17208135590" class="crow">(+1) 720-813-5590<span class="ctag">Phone</span></a>
+    <div class="crow" style="cursor:default">University of Denver · MS IT · GPA 3.97<span class="ctag">Education</span></div>
+    <div class="crow" style="cursor:default">Certified Scrum Master (CSM) · AWS Cloud Practitioner<span class="ctag">Certifications</span></div>
+    <div class="crow" style="cursor:default">New York, NY → Charlotte, NC<span class="ctag">Location</span></div>
+  </div>
+</section>
+
+<script>
+function sw(i,el){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('p'+i).classList.add('on');el.classList.add('on');}
+
+window.addEventListener('load',()=>{
+  const dk={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#3d4555',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#3d4555',font:{size:10}}}}};
+
+  // c0 — functional vs non-functional per sprint
+  new Chart(document.getElementById('c0'),{type:'bar',data:{labels:['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10','S11','S12'],datasets:[{data:[5,6,4,7,5,6,5,7,6,5,7,6],backgroundColor:'rgba(0,200,255,0.5)',borderRadius:2,label:'Functional'},{data:[2,2,3,2,3,3,2,3,3,3,3,3],backgroundColor:'rgba(167,139,250,0.5)',borderRadius:2,label:'Non-functional'}]},options:{...dk,scales:{...dk.scales,x:{...dk.scales.x,stacked:true},y:{...dk.scales.y,stacked:true}}}});
+
+  // c1 — path to prod before/after
+  new Chart(document.getElementById('c1'),{type:'bar',data:{labels:['Manual','Post-CI/CD v1','Post-CI/CD v2','Current'],datasets:[{data:[42,25,null,null],backgroundColor:'rgba(239,68,68,0.5)',borderRadius:3},{data:[null,null,14,9],backgroundColor:'rgba(34,197,94,0.5)',borderRadius:3}]},options:{...dk,scales:{...dk.scales,y:{...dk.scales.y,title:{display:true,text:'Days',color:'#3d4555',font:{size:10}}}}}});
+
+  // c2 — NF completion
+  new Chart(document.getElementById('c2'),{type:'line',data:{labels:['Q1','Q2','Q3','Q4'],datasets:[{data:[31,52,71,89],borderColor:'#00c8ff',backgroundColor:'rgba(0,200,255,0.07)',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:'#00c8ff'}]},options:{...dk,scales:{...dk.scales,y:{...dk.scales.y,min:20,max:100}}}});
+
+  // c3 — customer pain → roadmap
+  new Chart(document.getElementById('c3'),{type:'bar',data:{labels:['Q1','Q2','Q3','Q4'],datasets:[{data:[18,24,31,41],backgroundColor:'rgba(245,158,11,0.5)',borderRadius:3,label:'Captured'},{data:[6,14,24,38],backgroundColor:'rgba(34,197,94,0.5)',borderRadius:3,label:'On roadmap'}]},options:{...dk}});
+
+  // Counters
+  const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(!en.isIntersecting)return;const t=parseInt(en.target.dataset.t);let c=0;const s=t/40;const iv=setInterval(()=>{c=Math.min(c+s,t);en.target.textContent=Math.round(c);if(c>=t)clearInterval(iv);},30);obs.unobserve(en.target);});},{threshold:.5});
+  document.querySelectorAll('.counter[data-t]').forEach(c=>obs.observe(c));
+
+  // Pipeline metrics animate
+  const an=(el,tgt,sfx='')=>{let c=0;const s=tgt/25;const iv=setInterval(()=>{c=Math.min(c+s,tgt);el.textContent=Math.round(c)+sfx;if(c>=tgt)clearInterval(iv);},50);};
+  setTimeout(()=>{an(document.getElementById('m1'),12,'');an(document.getElementById('m2'),97,'%');an(document.getElementById('m3'),9,'d');},600);
+
+  // Skill cards
+  const ca=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting)setTimeout(()=>en.target.classList.add('vis'),i*90);});},{threshold:.1});
+  document.querySelectorAll('[data-a]').forEach(el=>ca.observe(el));
+
+  // Animate pipeline stages
+  const stages=document.querySelectorAll('.ps-box');
+  let idx=0;
+  setInterval(()=>{
+    stages.forEach(s=>{if(s.classList.contains('active')){s.classList.remove('active');s.classList.add('done');}});
+    if(idx<stages.length){
+      const next=stages[idx];
+      if(next.classList.contains('pending')||next.classList.contains('done')){
+        next.classList.remove('pending','done');next.classList.add('active');
+      }
+      idx=(idx+1)%stages.length;
+      if(idx===0){stages.forEach(s=>{s.classList.remove('done','active');s.classList.add('pending');});stages[0].classList.remove('pending');stages[0].classList.add('done');}
+    }
+  },2200);
+});
+</script>
+</body>
+</html>
